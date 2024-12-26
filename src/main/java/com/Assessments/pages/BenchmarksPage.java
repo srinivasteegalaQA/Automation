@@ -66,7 +66,7 @@ public class BenchmarksPage extends ActionType {
 	@FindBy(how=How.XPATH,using="//fp-dropdown[@controlname='school']")private WebElement SchoolDropdown;
 	@FindBy(how=How.XPATH,using="//fp-dropdown[@controlname='teacher']")private WebElement TeacherDropdown;
 	@FindBy(how=How.XPATH,using="//fp-dropdown[@controlname='classroomID']")private WebElement ClassroomdropDown;
-	@FindBy(how=How.XPATH,using="//span[contains(text(),' Activate all test status. ')] ")private WebElement ToggleActive;
+	@FindBy(how=How.XPATH,using="//span[text()=' Activate all test status. ']")private WebElement ToggleActive;
 	@FindBy(how=How.XPATH,using="//span[contains(text(),' Deactivate all test status. ')] ")private WebElement ToggleInActive;
 	@FindBy(how=How.XPATH,using="//button[text()='Yes']")private WebElement ClickOnYEs;//click on yes to activate benchmark
 	@FindBy(how=How.XPATH,using="//mat-label[contains(text(),'Status')]/following::span[contains(text(),'Not Started')]")private WebElement NotStartedStatus;
@@ -95,11 +95,9 @@ public class BenchmarksPage extends ActionType {
 				break;
 			}catch (StaleElementReferenceException e) {
 				retry++;
-				System.out.println("Stale Element referenec Exception occuring..!!");
+				System.out.println("Stale Element reference Exception occuring..!!");
 			}
 		}
-		
-		//NewBenchmarkName(BenchMarkname).click();
 	}
 	public BenchmarksPage(WebDriver driver) {
 		this.driver = driver;
@@ -232,12 +230,8 @@ public class BenchmarksPage extends ActionType {
 
 	public void SectionSearch(String SectionName)
 	{
-		  StaticWait(1);
+		StaticWait(2);
 		cp.searchField(SectionName);
-	    cp.searchField(Keys.chord(Keys.CONTROL,"a"));
-	    cp.searchField(Keys.chord(Keys.CONTROL,"x"));
-	    StaticWait(1);
-	    cp.searchField(Keys.chord(Keys.CONTROL,"v"));
 	}
 
 	public void clickOnAdd(String SectionName) {

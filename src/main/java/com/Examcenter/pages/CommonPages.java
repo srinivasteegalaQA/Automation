@@ -105,6 +105,10 @@ public class CommonPages extends ActionType{
 		wait.until(ExpectedConditions.elementToBeClickable(searchInputs));
 		wait.until(ExpectedConditions.visibilityOf(searchInputs));
 		searchInputs.sendKeys(value);
+		searchInputs.sendKeys(Keys.chord(Keys.CONTROL,"a"));
+		searchInputs.sendKeys(Keys.chord(Keys.CONTROL,"x"));
+		StaticWait(1);
+		searchInputs.sendKeys(Keys.chord(Keys.CONTROL,"v"));
 		StaticWait(1);
 	}
 	public void SearchTestname (String TestName) {
@@ -126,7 +130,9 @@ public class CommonPages extends ActionType{
 	                if (actual.contains(visibleText)) {
 	                    try {
 	                        WebElement e = wait.until(ExpectedConditions.elementToBeClickable(option));
-	                        e.click();
+	                        JavascriptExecutor js = (JavascriptExecutor) driver;
+	                        js.executeScript("arguments[0].scrollIntoView(true);", e);
+	                        js.executeScript("arguments[0].click();", e);
 	                    } catch (ElementClickInterceptedException ex) {
 	                        JavascriptExecutor js = (JavascriptExecutor) driver;
 	                        js.executeScript("arguments[0].scrollIntoView(true);", option);
@@ -274,7 +280,8 @@ public class CommonPages extends ActionType{
 				int currentYear = currentDate.getYear();
 				int currentMonth = currentDate.getMonthValue();
 				int currentDay = currentDate.getDayOfMonth();
-				element.click();
+				JavascriptExecutor js=(JavascriptExecutor) driver;
+				js.executeScript("arguments[0].click();", element);
 				StaticWait(1);
 				yearSelection.click();
 
@@ -289,7 +296,6 @@ public class CommonPages extends ActionType{
 				wait.until(ExpectedConditions.elementToBeClickable(dayElement));
 				wait.until(ExpectedConditions.visibilityOf(dayElement));
 
-				JavascriptExecutor js = (JavascriptExecutor) driver;
 				js.executeScript("arguments[0].click()", dayElement);
 				success = true;
 			} catch (ElementClickInterceptedException e) {
