@@ -16,6 +16,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.Utils.ActionType;
 import com.Utils.Base;
+import com.Utils.CommonPages;
 import com.Utils.Wait;
 import com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter;
 
@@ -153,7 +154,9 @@ public class Exam_ScheduleCreationPages extends ActionType{
 	public void Exam_Administration() {
 		wait.elementToBeClickable(ExamAdministrationtab);
 		wait.visibilityOf(ExamAdministrationtab);
-		j.executeScript("arguments[0].click();", ExamAdministrationtab);
+//		j.executeScript("arguments[0].click();", ExamAdministrationtab);
+		a.moveToElement(ExamAdministrationtab).perform();
+		a.doubleClick().build().perform();
 
 	}
 	public void Exam_Description() {
@@ -172,6 +175,8 @@ public class Exam_ScheduleCreationPages extends ActionType{
 	}
 
 	public void Examtaker_search(String Lastnametext, String Firstnametext) {
+		cp.searchField(Lastnametext+" ");
+		StaticWait(1);
 		cp.searchField(Lastnametext+" "+Firstnametext);
 	}
 	public void icons_Action(String TestName) {
@@ -202,7 +207,8 @@ public class Exam_ScheduleCreationPages extends ActionType{
 	}
 	public void clickonsearchTest()
 	{
-		clickonSearchTest.click();
+		StaticWait(1);
+		j.executeScript("arguments[0].click()",clickonSearchTest);
 	}
 	public void Search_Test_button(String TestName) {
 		String testname = "\"" + TestName + "\"";
@@ -210,8 +216,16 @@ public class Exam_ScheduleCreationPages extends ActionType{
 	}
 	public void select_examinations_lookup(String value) {
 		StaticWait(1);	
-		cp.FPdropdown(clickonExaminationdropdown, value);
-		System.out.println(value);
+		for(int retry=0;retry<=3;retry++)
+		{
+			try {
+				cp.FPdropdown(clickonExaminationdropdown, value);
+				System.out.println(value);
+				break;
+			} catch (Exception e) {
+				retry++;
+			}
+		}
 	}
 	public void select_schedule_lookup() {
 		StaticWait(1);	

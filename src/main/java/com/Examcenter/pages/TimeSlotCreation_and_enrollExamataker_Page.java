@@ -1,6 +1,7 @@
 package com.Examcenter.pages;
 
 import java.time.Duration;
+import java.util.NoSuchElementException;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.ElementNotInteractableException;
@@ -17,14 +18,15 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import com.Utils.ActionType;
 import com.Utils.Base;
+import com.Utils.CommonPages;
 import com.Utils.Wait;
 
 public class TimeSlotCreation_and_enrollExamataker_Page extends ActionType
 {
 
-	ActionType At=new ActionType();
 	CommonPages cp=new CommonPages(Base.getDriver());
 	JavascriptExecutor js=(JavascriptExecutor) Base.getDriver();
+	Actions a=new Actions(Base.getDriver());
 	public WebDriver driver;
 	private Wait wait;
 
@@ -73,15 +75,19 @@ public class TimeSlotCreation_and_enrollExamataker_Page extends ActionType
 		return Xpath;
 	}
 	public void click_On_Enrollment_Tab(){
-		Enrollment.click();
+		a.moveToElement(Enrollment).perform();
+		a.doubleClick().build().perform();
+		//Enrollment.click();
 		StaticWait(2);
 	}
 
 	public void select_the_Examination(String ExamName, String ScheduleName) {
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 		String fullExamScheduleName = ExamName + " - " + ScheduleName;
-		for(int retry=0;retry<=3;retry++)
-		{
+		int maxRetries = 5;
+		int retry = 0;
+
+		while (retry <= maxRetries) {
 			try {
 				WebElement ExaminationLookup = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//mat-label[text()='Examination']/ancestor::span/preceding-sibling::mat-select/ancestor::mat-form-field/child::div")));
 				wait.until(ExpectedConditions.visibilityOf(ExaminationLookup));
@@ -94,17 +100,21 @@ public class TimeSlotCreation_and_enrollExamataker_Page extends ActionType
 				}
 			} catch (TimeoutException e) {
 				retry++;
-				System.err.println("Timeout waiting for the Examination Lookup element to be clickable/visible.");
+				System.err.println("Timeout waiting for the Examination Lookup element to be clickable/visible. Attempt " + retry);
 				e.printStackTrace();
+				if (retry > maxRetries) {
+					throw e;
+				}
 			} catch (ElementNotInteractableException e) {
 				System.err.println("The Examination Lookup element is not interactable.");
 				e.printStackTrace();
+				break;
 			} catch (Exception e) {
 				System.err.println("An unexpected error occurred while selecting the examination.");
 				e.printStackTrace();
+				break;
 			}
 		}
-
 	}
 
 	public void select_the_Location(String Location) 
@@ -116,13 +126,13 @@ public class TimeSlotCreation_and_enrollExamataker_Page extends ActionType
 				WebElement Locationlookup = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//mat-label[text()='Location']/ancestor::span/preceding-sibling::mat-select/ancestor::mat-form-field/child::div")));
 				StaticWait(2);
 				cp.FPdropdown(Locationlookup, Location);
-				System.out.println(Location);
+				//System.out.println(Location);
 				break;
 			}catch (TimeoutException e) {
 				retry++;
 			}
 		}
-		
+
 	}
 
 	public void click_on_TimeslotTab() 
@@ -171,36 +181,66 @@ public class TimeSlotCreation_and_enrollExamataker_Page extends ActionType
 		cp.selectFutureRandomTime(EndTime,true);
 	}
 
-
 	public void ExamTaker_Count()
 	{
 		ExamTakerCount.sendKeys(String.valueOf(randomNumberGenerator()));
 	}
 
 	public void Enrollee_tab() {
-
 		wait.elementToBeClickable(Enrolleetab);
 		wait.visibilityOf(Enrolleetab);
 		StaticWait(1);
 		JavascriptExecutor js=(JavascriptExecutor) driver;
 		js.executeScript("arguments[0].click();", Enrolleetab);
-		StaticWait(1);
+		StaticWait(2);
 	}
 
 	public void click_on_Time_slot_Lookup_and_select_timeslot() {
 		if (CommonPages.currentHour < 12) {
 			String timeslotvalue = CommonPages.currentHour + ":" + CommonPages.formattedMin + "AM";
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
 			System.out.println(timeslotvalue);
-			js.executeScript("arguments[0].click();", TimeSlot_Lookup);
-			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+			for(int retry=0;retry<=3;retry++)
+			{
+				WebElement TimeSlotLookup = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@class='time_slot_performance']/child::div[1]/child::mat-form-field/child::div")));
+				try {
+					Actions a=new Actions(driver);
+					a.moveToElement(TimeSlotLookup).perform();
+					StaticWait(1);
+					a.click().build().perform();
+					break;
+				}catch (NoSuchElementException e) {
+					if (retry == 3) {
+						StaticWait(1);
+						JavascriptExecutor js = (JavascriptExecutor) driver;
+						js.executeScript("arguments[0].click();", TimeSlotLookup);
+					}
+				}
+			}
+
 			WebElement e = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(timeslotselection(timeslotvalue))));
 			e.click();
 		} else if (CommonPages.currentHour > 12) {
 			int currentHour = CommonPages.currentHour - 12;
 			System.out.println(currentHour);
 			String timeslotvalue = currentHour + ":" + CommonPages.formattedMin + "PM";
-			js.executeScript("arguments[0].click();", TimeSlot_Lookup);
-			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+			for(int retry=0;retry<=3;retry++)
+			{
+				WebElement TimeSlotLookup = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@class='time_slot_performance']/child::div[1]/child::mat-form-field/child::div")));
+				try {
+					Actions a=new Actions(driver);
+					a.moveToElement(TimeSlotLookup).perform();
+					StaticWait(1);
+					a.click().build().perform();
+					break;
+				}catch (NoSuchElementException e) {
+					if (retry == 3) {
+						JavascriptExecutor js = (JavascriptExecutor) driver;
+						js.executeScript("arguments[0].click();", TimeSlotLookup);
+					}
+				}
+			}	
 			WebElement e = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(timeslotselection(timeslotvalue))));
 			e.click();
 		}
@@ -208,8 +248,23 @@ public class TimeSlotCreation_and_enrollExamataker_Page extends ActionType
 			int currentHour = CommonPages.currentHour;
 			System.out.println(currentHour);
 			String timeslotvalue = currentHour + ":" + CommonPages.formattedMin + "PM";
-			js.executeScript("arguments[0].click();", TimeSlot_Lookup);
-			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+			for(int retry=0;retry<=3;retry++)
+			{
+				WebElement TimeSlotLookup = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@class='time_slot_performance']/child::div[1]/child::mat-form-field/child::div")));
+				try {
+					Actions a=new Actions(driver);
+					a.moveToElement(TimeSlotLookup).perform();
+					StaticWait(1);
+					a.click().build().perform();
+					break;
+				}catch (NoSuchElementException e) {
+					if (retry == 3) {
+						JavascriptExecutor js = (JavascriptExecutor) driver;
+						js.executeScript("arguments[0].click();", TimeSlotLookup);
+					}
+				}
+			}
 			WebElement e = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(timeslotselection(timeslotvalue))));
 			e.click();
 		}

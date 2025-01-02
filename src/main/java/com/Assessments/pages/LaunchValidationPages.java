@@ -1,6 +1,7 @@
 package com.Assessments.pages;
 import com.Utils.ActionType;
 import com.Utils.Base;
+import com.Utils.CommonPages;
 import com.Utils.Wait;
 import com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter;
 
@@ -30,7 +31,7 @@ public class LaunchValidationPages extends ActionType {
 	@FindBy(how=How.XPATH,using="//mat-icon[text()='close']/parent::span")private WebElement CloseIcon;
 	@FindBy(how=How.XPATH,using="//iframe[@class='iframe-styling ng-star-inserted']")private WebElement iFrame;
 
-	@FindBy(how=How.XPATH,using="//div[contains(text(),'EXAM')]")private WebElement ExamTab;
+	@FindBy(how=How.XPATH,using="//h3[text()='Assessments']/parent::mat-card-content/descendant::mat-tab-header/descendant::div[@role='tab'][2]")private WebElement ExamTab;
 	@FindBy(how=How.XPATH,using="//b[text()='Achievement']/parent::div/child::label")private WebElement StatusBand;
 
 
@@ -38,8 +39,8 @@ public class LaunchValidationPages extends ActionType {
 	@FindBy(how = How.XPATH, using = "//cdk-nested-tree-node[@role='treeitem']/child::div/child::div/cdk-nested-tree-node/child::div/child::div[2]/child::span[2]/child::mat-icon")
 	private List<WebElement> Quizzeslist;
 
-	@FindBy(how = How.XPATH, using = "//small[@class='announce__list--icon']")
-	private List<WebElement> examsList;
+	@FindBy(how = How.XPATH, using = "//small[@class='announce__list--icon']/child::span[2]/child::mat-icon")
+	private WebElement examsList;
 
 
 	public LaunchValidationPages(WebDriver driver) {
@@ -56,34 +57,33 @@ public class LaunchValidationPages extends ActionType {
 			js.executeScript("arguments[0].click()", quiz);
 			StaticWait(1);
 			String s=StatusBand.getText();
-			ExtentCucumberAdapter.addTestStepLog(s);
-			System.out.println(s);
+			ExtentCucumberAdapter.addTestStepLog("Quizzes Status band : "+s);
+			System.out.println("Quiz Status band : "+s);
 			JavascriptExecutor js1 = (JavascriptExecutor) driver;
 			js1.executeScript("arguments[0].click()", CloseIcon);
 			StaticWait(1); 
 		}
 	}
 	public void clickEachExamAndClose() {
-		System.out.println("Total exams: " + examsList.size());
 		StaticWait(2);
 		WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(10));
-		WebElement e1=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[contains(text(),'EXAM')]")));
-		JavascriptExecutor js = (JavascriptExecutor) driver;
-		js.executeScript("arguments[0].click()", e1);
-		//ExamTab.click();
+		WebElement e1=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//h3[text()='Assessments']/parent::mat-card-content/descendant::mat-tab-header/descendant::div[@role='tab'][2]")));
 		Actions actions = new Actions(driver);
+		actions.moveToElement(e1).perform();
+		actions.click().build().perform();
 		try {
-			actions.moveToElement(e1).click().perform();
+			WebElement e2=wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//small[@class='announce__list--icon']/child::span[2]/child::mat-icon")));
+			actions.moveToElement(e2).click().perform();
 			StaticWait(2);
-			String Band=bandstatus.getText();
-			System.out.println(Band);
-			WebElement closeButton = driver.findElement(By.xpath("//mat-icon[text()='close']/parent::span"));
-			actions.moveToElement(closeButton).click().perform();
+			String s=StatusBand.getText();
+			ExtentCucumberAdapter.addTestStepLog("Exam Status band : "+s);
+			System.out.println("Exam Status band : "+s);
+			JavascriptExecutor js1 = (JavascriptExecutor) driver;
+			js1.executeScript("arguments[0].click()", CloseIcon);
+			StaticWait(1); 
 		} catch (StaleElementReferenceException e) {
-
-
+			
 		}
-		StaticWait(1); 
 	}
 
 }

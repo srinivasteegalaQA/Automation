@@ -17,6 +17,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.Utils.ActionType;
 import com.Utils.Base;
+import com.Utils.CommonPages;
 import com.Utils.Wait;
 
 public class Provide_Score_Pages extends ActionType
@@ -49,7 +50,7 @@ public class Provide_Score_Pages extends ActionType
 	{   
 		wait.elementToBeClickable(searchtxt);
 		cp.searchField(L_Name+" ");
-		cp.searchField(F_Name);
+		cp.searchField(L_Name+" "+F_Name);
 
 		int attempts = 0;
 

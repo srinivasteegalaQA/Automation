@@ -7,11 +7,10 @@ import java.util.Map;
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.How;
-
-import com.Assessments.pages.CommonPages;
 import com.Assessments.pages.Teacher_Activityprogress;
 import com.Utils.ActionType;
 import com.Utils.Base;
+import com.Utils.CommonPages;
 import com.Utils.ExcelReader;
 
 import io.cucumber.java.en.And;
@@ -46,7 +45,7 @@ public class Teacher_ActivityprogressStepdefinitions extends ActionType{
 	@When("User click on all Quizzes and navigate back")
 	public void user_click_on_all_quizzes_and_navigate_back() {
 	   activityprogress.clickEachQuizAndClose();
-	   //activityprogress.examtab();
+	   activityprogress.examtab();
 	}
 
 	@Then("User click on all benchmarks and navigate back")

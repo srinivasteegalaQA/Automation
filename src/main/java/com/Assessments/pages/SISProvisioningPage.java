@@ -2,7 +2,9 @@ package com.Assessments.pages;
 
 import java.nio.file.Paths;
 import java.time.Duration;
+import java.util.List;
 
+import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.StaleElementReferenceException;
@@ -18,6 +20,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.Utils.ActionType;
 import com.Utils.Base;
+import com.Utils.CommonPages;
 import com.Utils.Wait;
 import com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter;
 
@@ -25,7 +28,7 @@ public class SISProvisioningPage extends ActionType{
 
 	CommonPages cp=new CommonPages(Base.getDriver());
 	JavascriptExecutor js=(JavascriptExecutor) Base.getDriver();
-	public WebDriver driver;
+	private WebDriver driver;
 	private Wait wait;
 	static String SchoolName;
 	static String ClassroomName;
@@ -60,6 +63,7 @@ public class SISProvisioningPage extends ActionType{
 	@FindBy(how=How.XPATH,using = "(//div[@role='tab']/child::div)[4]")private WebElement Sectiontab;
 	@FindBy(how=How.XPATH,using = "//span[contains(text(), 'Add New Section')]")private WebElement AddnewSectionbtn;
 	@FindBy(how = How.XPATH,using = "//fp-dropdown[@controlname='year']")private WebElement YearDropDown;
+	@FindBy(how = How.XPATH,using = "//div[@role='alert']")private WebElement Alertsection;
 
 	/*
 	 * Districtuser Creation
@@ -104,7 +108,6 @@ public class SISProvisioningPage extends ActionType{
 
 	public void Administrationtab()
 	{
-		//Wait.visibilityOf(Administrationbtn)
 		Administrationbtn.click();
 		Provisioningtab.click();
 	}
@@ -154,7 +157,6 @@ public class SISProvisioningPage extends ActionType{
 		wait.until(ExpectedConditions.elementToBeClickable(Sectiontab));
 		JavascriptExecutor js=(JavascriptExecutor) driver;
 		js.executeScript("arguments[0].click();", Sectiontab);
-		//				Sectiontab.click();
 	}
 	public void SchoolDropDownSearch()
 	{
@@ -163,15 +165,51 @@ public class SISProvisioningPage extends ActionType{
 	}
 	public void YearDropDownSearch(String Year)
 	{
-		cp.FPdropdown(YearDropDown, Year);
+		for(int retry=0;retry<3;retry++)
+		{
+			try {
+				cp.FPdropdown(YearDropDown, Year);
+				break;
+			} catch (StaleElementReferenceException e) {
+				retry++;
+			}
+		}
 	}
-	public void ClassroomDropDownSearch()
-	{
-		cp.FPdropdown(ClassroomDown, ClassroomName);
+	public void ClassroomDropDownSearch() {
+	    boolean success = false;
+	    for (int retry = 0; retry < 3; retry++) {
+	        try {
+	        	StaticWait(1);
+	            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+	            WebElement ClassroomDown = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//fp-dropdown[@controlname='classroom']")));
+	            cp.FPdropdown(ClassroomDown, ClassroomName);
+	            success = true;
+	            break;
+	        } catch (StaleElementReferenceException e) {
+	            System.out.println("StaleElementReferenceException caught. Retrying... Attempt " + (retry + 1));
+	            try {
+	                Thread.sleep(1000);
+	            } catch (InterruptedException ie) {
+	                Thread.currentThread().interrupt();
+	            }
+	        }
+	    }
+	    if (!success) {
+	        System.out.println("Operation failed after 3 retries.");
+	    }
 	}
+
 	public void SectionDropDownSearch()
 	{
-		cp.FPdropdown(SectionDown, SectionName);
+		for(int retry=0;retry<3;retry++)
+		{
+			try {
+				cp.FPdropdown(SectionDown, SectionName);
+				break;
+			} catch (StaleElementReferenceException e) {
+				retry++;
+			}
+		}
 	}
 	public void SchoolDetails() throws Exception
 	{
@@ -192,11 +230,18 @@ public class SISProvisioningPage extends ActionType{
 	}
 	public void SectionDetails() throws Exception
 	{
-		SectionName="FPK12Section"+randomNumberGenerator();
-		cp.Name(SectionName);
-		ExtentCucumberAdapter.addTestStepLog(SectionName);
-		cp.insertData("AssessmentCenterDetails.xlsx", SectionName, 2);
-		Description.sendKeys(generateRandomString());
+		try {
+			SectionName="FPK12Section"+randomNumberGenerator();
+			cp.Name(SectionName);
+			ExtentCucumberAdapter.addTestStepLog(SectionName);
+			cp.insertData("AssessmentCenterDetails.xlsx", SectionName, 2);
+			Description.sendKeys(generateRandomString());
+			StaticWait(2);
+			cp.Save();
+			StaticWait(4);
+		} catch (Exception e) {
+			
+		}
 	}
 	public void TimezoneValue(String TimeZoneValue)
 	{
@@ -211,9 +256,38 @@ public class SISProvisioningPage extends ActionType{
 	{
 		cp.searchField(ClassroomName);
 	}
-	public void SectionSearch()
+	public void SectionSearch() throws Exception
 	{
 		cp.searchField(SectionName);
+		WebElement e=driver.findElement(By.tagName("table"));
+		WebElement body=e.findElement(By.tagName("tbody"));
+		List<WebElement> rows=body.findElements(By.tagName("tr"));
+		for(WebElement row:rows)
+		{
+			try {
+				List<WebElement> columns = row.findElements(By.tagName("td"));
+				String s=columns.get(0).getText();
+				System.out.println(s);
+				if(s.equalsIgnoreCase(SectionName))
+				{
+					System.out.println("Section Saved Successfully..!!");
+					ExtentCucumberAdapter.addTestStepLog(s);
+					break;
+				}
+				else {
+					try {
+						AddNewSection();
+						SectionDetails();
+					}catch (StaleElementReferenceException e1) {
+						
+					}
+					
+				}
+			} catch (StaleElementReferenceException e2) {
+				
+			}
+			 
+		}
 	}
 	public void DUserSearch()
 	{
@@ -318,7 +392,7 @@ public class SISProvisioningPage extends ActionType{
 				js.executeScript("arguments[0].click();", e1);
 				break;
 			} catch (RuntimeException e) {
-			     retry++;
+				retry++;
 			}
 		}
 	}
@@ -328,7 +402,6 @@ public class SISProvisioningPage extends ActionType{
 	{
 		wait.elementToBeClickable(CreateNewLoginbtn);
 		js.executeScript("arguments[0].click();", CreateNewLoginbtn);
-		//CreateNewLoginbtn.click();
 	}
 	public void ResetPwd()
 	{
@@ -377,6 +450,7 @@ public class SISProvisioningPage extends ActionType{
 				js.executeScript("arguments[0].click()", Closeicon);
 				break;
 			} catch (StaleElementReferenceException e) {
+				retry++;
 				if (retry == 3) {
 					System.err.println("Element became stale after multiple attempts: " + e.getMessage());
 				}

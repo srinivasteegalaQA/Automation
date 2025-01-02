@@ -6,10 +6,10 @@ import java.util.Map;
 
 import org.apache.poi.openxml4j.exceptions.InvalidFormatException;
 
-import com.Assessments.pages.CommonPages;
 import com.Assessments.pages.SISProvisioningPage;
 import com.Utils.ActionType;
 import com.Utils.Base;
+import com.Utils.CommonPages;
 import com.Utils.ExcelReader;
 
 import io.cucumber.java.en.And;
@@ -56,6 +56,7 @@ public class SISProvisioningStepdefinitions extends ActionType{
 	@Then("User Saved the School and Search for the Created School in Search here Field")
 	public void user_saved_the_school_and_search_for_the_created_school_in_search_here_field() throws Exception {
 	   cp.Save();
+	   StaticWait(3);
 	   provisioning.SchoolSearch();
 	}
 
@@ -112,7 +113,6 @@ public class SISProvisioningStepdefinitions extends ActionType{
 
 	@Then("User Saved the Section and Search for the Created Section in Search here Field")
 	public void user_saved_the_section_and_search_for_the_created_section_in_search_here_field() throws Exception {
-		cp.Save();
 		provisioning.SectionSearch();
 	}
 
