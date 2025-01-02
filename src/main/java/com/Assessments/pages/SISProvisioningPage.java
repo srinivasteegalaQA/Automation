@@ -48,21 +48,21 @@ public class SISProvisioningPage extends ActionType{
 	@FindBy(how=How.XPATH,using = "(//div[@role='tab']/child::div)[6]")private WebElement Schooltab;
 	@FindBy(how=How.XPATH,using = "//span[contains(text(),'Add New School')]")private WebElement AddnewSchoolbtn;
 	@FindBy(how=How.XPATH,using = "//div[@role='textbox']")private WebElement Description;
-	@FindBy(how = How.XPATH,using = "//fp-dropdown[@placeholder='TimeZone']")private WebElement TimeZoneDropdown;
+	@FindBy(how = How.XPATH,using = "//fp-dropdown[@placeholder='TimeZone']/descendant::mat-form-field/child::div")private WebElement TimeZoneDropdown;
 
 	/*
 	 * Classroom Creation
 	 */
 	@FindBy(how=How.XPATH,using = "(//div[@role='tab']/child::div)[5]")private WebElement Classroomtab;
 	@FindBy(how=How.XPATH,using = "//span[contains(text(), 'Add New Classroom')]")private WebElement AddnewClassroombtn;
-	@FindBy(how = How.XPATH,using = "//fp-dropdown[@controlname='school']")private WebElement SchoolDropDown;
+	@FindBy(how = How.XPATH,using = "//fp-dropdown[@controlname='school']/descendant::mat-form-field/child::div")private WebElement SchoolDropDown;
 	/*
 	 * Section Creation
 	 */
 	//private WebElement listofTabs=By.xpath("//div[@role='tablist']/div/div");
 	@FindBy(how=How.XPATH,using = "(//div[@role='tab']/child::div)[4]")private WebElement Sectiontab;
 	@FindBy(how=How.XPATH,using = "//span[contains(text(), 'Add New Section')]")private WebElement AddnewSectionbtn;
-	@FindBy(how = How.XPATH,using = "//fp-dropdown[@controlname='year']")private WebElement YearDropDown;
+	@FindBy(how = How.XPATH,using = "//fp-dropdown[@controlname='year']/descendant::mat-form-field/child::div")private WebElement YearDropDown;
 	@FindBy(how = How.XPATH,using = "//div[@role='alert']")private WebElement Alertsection;
 
 	/*
@@ -91,8 +91,8 @@ public class SISProvisioningPage extends ActionType{
 	@FindBy(how=How.XPATH,using = "//mat-icon[contains(text(),'close')]")private WebElement Closeicon;
 	@FindBy(how=How.XPATH,using = "//div[contains(text(),'Manage User')]/parent::div/following::div[1]/div")private WebElement SettingsClassroomtab;
 	@FindBy(how=How.XPATH,using = "//span[(text()=' Add ')]")private WebElement Settingsadd;
-	@FindBy(how = How.XPATH,using = "//fp-dropdown[@controlname='classroom']")private WebElement ClassroomDown;
-	@FindBy(how = How.XPATH,using = "//fp-dropdown[@controlname='section']")private WebElement SectionDown;
+	@FindBy(how = How.XPATH,using = "//fp-dropdown[@controlname='classroom']/descendant::mat-form-field/child::div")private WebElement ClassroomDown;
+	@FindBy(how = How.XPATH,using = "//fp-dropdown[@controlname='section']/descendant::mat-form-field/child::div")private WebElement SectionDown;
 
 	/*
 	 * Student Creation
@@ -161,7 +161,16 @@ public class SISProvisioningPage extends ActionType{
 	public void SchoolDropDownSearch()
 	{
 		wait.elementToBeClickable(SchoolDropDown);
-		cp.FPdropdown(SchoolDropDown,SISProvisioningPage.SchoolName);
+		for(int retry=0;retry<3;retry++)
+		{
+			try {
+				StaticWait(1);
+				cp.FPdropdown(SchoolDropDown,SchoolName);
+				break;
+			} catch (StaleElementReferenceException e) {
+				retry++;
+			}
+		}
 	}
 	public void YearDropDownSearch(String Year)
 	{
@@ -181,7 +190,8 @@ public class SISProvisioningPage extends ActionType{
 	        try {
 	        	StaticWait(1);
 	            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-	            WebElement ClassroomDown = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//fp-dropdown[@controlname='classroom']")));
+	            WebElement ClassroomDown = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//fp-dropdown[@controlname='classroom']/descendant::mat-form-field/child::div")));
+	            StaticWait(1);
 	            cp.FPdropdown(ClassroomDown, ClassroomName);
 	            success = true;
 	            break;
@@ -204,6 +214,10 @@ public class SISProvisioningPage extends ActionType{
 		for(int retry=0;retry<3;retry++)
 		{
 			try {
+				StaticWait(1);
+	            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+	            WebElement SectionDown = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//fp-dropdown[@controlname='section']/descendant::mat-form-field/child::div")));
+	            StaticWait(1);
 				cp.FPdropdown(SectionDown, SectionName);
 				break;
 			} catch (StaleElementReferenceException e) {
@@ -238,7 +252,7 @@ public class SISProvisioningPage extends ActionType{
 			Description.sendKeys(generateRandomString());
 			StaticWait(2);
 			cp.Save();
-			StaticWait(4);
+			StaticWait(1);
 		} catch (Exception e) {
 			
 		}
@@ -256,39 +270,51 @@ public class SISProvisioningPage extends ActionType{
 	{
 		cp.searchField(ClassroomName);
 	}
-	public void SectionSearch() throws Exception
-	{
-		cp.searchField(SectionName);
-		WebElement e=driver.findElement(By.tagName("table"));
-		WebElement body=e.findElement(By.tagName("tbody"));
-		List<WebElement> rows=body.findElements(By.tagName("tr"));
-		for(WebElement row:rows)
-		{
-			try {
-				List<WebElement> columns = row.findElements(By.tagName("td"));
-				String s=columns.get(0).getText();
-				System.out.println(s);
-				if(s.equalsIgnoreCase(SectionName))
-				{
-					System.out.println("Section Saved Successfully..!!");
-					ExtentCucumberAdapter.addTestStepLog(s);
-					break;
-				}
-				else {
-					try {
-						AddNewSection();
-						SectionDetails();
-					}catch (StaleElementReferenceException e1) {
-						
-					}
-					
-				}
-			} catch (StaleElementReferenceException e2) {
-				
-			}
-			 
-		}
+	public void SectionSearch() throws Exception {
+	    boolean sectionFound = false;
+	    int maxAttempts = 5;
+	    int attempts = 0;
+
+	    while (!sectionFound && attempts < maxAttempts) { 
+	    	cp.searchField(SectionName);
+	        StaticWait(1);
+	        WebElement e = driver.findElement(By.tagName("table"));
+	        WebElement body = e.findElement(By.tagName("tbody"));
+	        List<WebElement> rows = body.findElements(By.tagName("tr"));
+
+	        for (WebElement row : rows) {
+	            try {
+	                List<WebElement> columns = row.findElements(By.tagName("td"));
+	                String s = columns.get(0).getText();
+	                //System.out.println(s);
+	                if (s.equalsIgnoreCase(SectionName)) {
+	                    System.out.println("Section Saved Successfully..!!");
+	                    ExtentCucumberAdapter.addTestStepLog(s);
+	                    sectionFound = true; 
+	                    break; 
+	                }
+	            } catch (StaleElementReferenceException e2) {
+	                
+	            }
+	        }
+
+	        if (!sectionFound) { 
+	            try {
+	                AddNewSection();
+	                SectionDetails();
+	            } catch (StaleElementReferenceException e1) {
+	          
+	            }
+	        }
+
+	        attempts++;
+	    }
+
+	    if (!sectionFound) {
+	        System.out.println("Section not found after " + maxAttempts + " attempts.");
+	    }
 	}
+	
 	public void DUserSearch()
 	{
 		cp.searchField(String.valueOf(DLastName));
@@ -352,21 +378,27 @@ public class SISProvisioningPage extends ActionType{
 	}
 	public void DistrictUserDetails(String UserRole)
 	{
+		StaticWait(1);
 		wait.elementToBeClickable(Emailfield);
 		wait.visibilityOf(Emailfield);
 		Emailfield.sendKeys(randomEmailIdGenerator(UserRole).toLowerCase());
 		DFirstName="FPK12Admin".toLowerCase();
+		wait.visibilityOf(FirstnameField);
 		FirstnameField.sendKeys(DFirstName);
 		DLastName=randomNumberGenerator();
+		wait.visibilityOf(LastnameField);
 		LastnameField.sendKeys(String.valueOf(DLastName));
 	}
 	public void TeacherUserDetails(String UserRole)
 	{
+		StaticWait(1);
 		wait.elementToBeClickable(Emailfield);
 		wait.visibilityOf(Emailfield);
 		Emailfield.sendKeys(randomEmailIdGenerator(UserRole).toLowerCase());
 		TFirstName="FPK12Teacher".toLowerCase();
+		wait.visibilityOf(FirstnameField);
 		FirstnameField.sendKeys(TFirstName);
+		wait.visibilityOf(LastnameField);
 		TLastName=randomNumberGenerator();
 		LastnameField.sendKeys(String.valueOf(TLastName));
 	}
@@ -405,13 +437,17 @@ public class SISProvisioningPage extends ActionType{
 	}
 	public void ResetPwd()
 	{
-		wait.elementToBeClickable(resetpwdbtn);
-		resetpwdbtn.click();
-		wait.elementToBeClickable(Confirmationresetbtn);
-		Confirmationresetbtn.click();
-		wait.elementToBeClickable(resetpopup);
-		resetpopup.click();
-		cp.Save();
+		try {
+			wait.elementToBeClickable(resetpwdbtn);
+			resetpwdbtn.click();
+			wait.elementToBeClickable(Confirmationresetbtn);
+			Confirmationresetbtn.click();
+			wait.elementToBeClickable(resetpopup);
+			resetpopup.click();
+			cp.Save();
+		} catch (StaleElementReferenceException e) {
+			
+		}
 	}
 
 	public void Settings()
@@ -439,6 +475,7 @@ public class SISProvisioningPage extends ActionType{
 		IsDistrcitAdminchkbox.click();
 		wait.elementToBeClickable(Speedgraderchkbox);
 		Speedgraderchkbox.click();
+		StaticWait(1);
 	}
 	public void close() {
 		wait.elementToBeClickable(Closeicon);
@@ -447,7 +484,8 @@ public class SISProvisioningPage extends ActionType{
 				WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 				wait.until(ExpectedConditions.elementToBeClickable(Closeicon));
 				JavascriptExecutor js = (JavascriptExecutor) driver;
-				js.executeScript("arguments[0].click()", Closeicon);
+				js.executeScript("arguments[0].click();", Closeicon);
+				StaticWait(1);
 				break;
 			} catch (StaleElementReferenceException e) {
 				retry++;

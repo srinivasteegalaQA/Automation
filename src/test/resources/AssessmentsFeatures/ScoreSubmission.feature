@@ -15,7 +15,6 @@ Feature: Verify the Score Submission at Teacher side
       | rownumber | rownumber1 | rownumber2 |
       |         2 |          0 |          3 |
 
-  #
   #Scenario Outline: Validate the Score from Activity Progress screen
   #Given User launch the application with Valid URL
   #And User able to see all Fields
