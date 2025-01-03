@@ -168,7 +168,7 @@ public class BenchmarksPage extends ActionType {
 
 	}
 	public void savebutton() {
-		cp.Savebtn.click();
+		cp.Save();
 	}
 	public void findtest() {
 		wait.elementToBeClickable(FindTestBtn);
@@ -198,7 +198,7 @@ public class BenchmarksPage extends ActionType {
 		StaticWait(1);
 	}
 	public void savebuttonn() {
-		savebutton.click();
+		cp.Save();
 		StaticWait(1);
 	}
 	public void clickOnSectionTab() throws InterruptedException {
@@ -234,10 +234,12 @@ public class BenchmarksPage extends ActionType {
 	}
 
 	public void clickOnAdd(String SectionName) {
-
+        wait.visibilityOf(clickonAddSectionbutton(SectionName));
+        StaticWait(1);
 		wait.elementToBeClickable(clickonAddSectionbutton(SectionName));
 		Actions a=new Actions(driver);
 		a.moveToElement(clickonAddSectionbutton(SectionName));
+		StaticWait(1);
 		a.click();
 		a.perform();
 	}
@@ -254,7 +256,7 @@ public class BenchmarksPage extends ActionType {
 	    wait.elementToBeClickable(CourseBenchmarkDropDown);  
 	    for(int retry = 0; retry <= 3; retry++) {
 	        try {
-	            WebElement CourseBenchmarkDropDown = driver.findElement(By.xpath("//mat-select[@formcontrolname='benchmark']/parent::div/parent::div/parent::div"));
+	            WebElement CourseBenchmarkDropDown = driver.findElement(By.xpath("//mat-label[text()='Course - Benchmark ']/ancestor::span/preceding-sibling::mat-select/parent::div/parent::div/parent::div"));
 	            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 	            CourseBenchmarkDropDown = wait.until(ExpectedConditions.elementToBeClickable(CourseBenchmarkDropDown));
 	            StaticWait(2);
