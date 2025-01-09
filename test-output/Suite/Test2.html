@@ -1,0 +1,391 @@
+<html>
+<head>
+<title>TestNG:  Test2</title>
+<link href="../testng.css" rel="stylesheet" type="text/css" />
+<link href="../my-testng.css" rel="stylesheet" type="text/css" />
+
+<style type="text/css">
+.log { display: none;} 
+.stack-trace { display: none;} 
+</style>
+<script type="text/javascript">
+<!--
+function flip(e) {
+  current = e.style.display;
+  if (current == 'block') {
+    e.style.display = 'none';
+    return 0;
+  }
+  else {
+    e.style.display = 'block';
+    return 1;
+  }
+}
+
+function toggleBox(szDivId, elem, msg1, msg2)
+{
+  var res = -1;  if (document.getElementById) {
+    res = flip(document.getElementById(szDivId));
+  }
+  else if (document.all) {
+    // this is the way old msie versions work
+    res = flip(document.all[szDivId]);
+  }
+  if(elem) {
+    if(res == 0) elem.innerHTML = msg1; else elem.innerHTML = msg2;
+  }
+
+}
+
+function toggleAllBoxes() {
+  if (document.getElementsByTagName) {
+    d = document.getElementsByTagName('div');
+    for (i = 0; i < d.length; i++) {
+      if (d[i].className == 'log') {
+        flip(d[i]);
+      }
+    }
+  }
+}
+
+// -->
+</script>
+
+</head>
+<body>
+<h2 align='center'>Test2</h2><table border='1' align="center">
+<tr>
+<td>Tests passed/Failed/Skipped:</td><td>0/13/0</td>
+</tr><tr>
+<td>Started on:</td><td>Thu Jan 09 13:27:14 IST 2025</td>
+</tr>
+<tr><td>Total time:</td><td>169 seconds (169372 ms)</td>
+</tr><tr>
+<td>Included groups:</td><td></td>
+</tr><tr>
+<td>Excluded groups:</td><td></td>
+</tr>
+</table><p/>
+<small><i>(Hover the method name to see the test class name)</i></small><p/>
+<table width='100%' border='1' class='invocation-failed'>
+<tr><td colspan='4' align='center'><b>FAILED TESTS</b></td></tr>
+<tr><td><b>Test method</b></td>
+<td width="30%"><b>Exception</b></td>
+<td width="10%"><b>Time (seconds)</b></td>
+<td><b>Instance</b></td>
+</tr>
+<tr>
+<td title='AssessmentsRunner.SISprovisioningRunner.runScenario()'><b>runScenario</b><br>Test class: AssessmentsRunner.SISprovisioningRunner<br>Test method: Runs Cucumber Scenarios<br>Parameters: "Checking the School, Classroom, Section Creation Functionality With valid Data", "Verify the SIS Provisioning Creation Functionality"</td>
+<td><div><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 0(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/SIS%20Provisioning.feature:7)
+</pre></div><a href='#' onClick='toggleBox("stack-trace1928254683", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1928254683'><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 0(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/SIS%20Provisioning.feature:7)
+</pre></div></td>
+<td>11</td>
+<td>AssessmentsRunner.SISprovisioningRunner@1608bcbd</td></tr>
+<tr>
+<td title='AssessmentsRunner.SISprovisioningRunner.runScenario()'><b>runScenario</b><br>Test class: AssessmentsRunner.SISprovisioningRunner<br>Test method: Runs Cucumber Scenarios<br>Parameters: "Verify the Users Creation Functionality with valid Data", "Verify the SIS Provisioning Creation Functionality"</td>
+<td><div><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 0(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/SIS%20Provisioning.feature:32)
+</pre></div><a href='#' onClick='toggleBox("stack-trace138330288", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace138330288'><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 0(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/SIS%20Provisioning.feature:32)
+</pre></div></td>
+<td>12</td>
+<td>AssessmentsRunner.SISprovisioningRunner@1608bcbd</td></tr>
+<tr>
+<td title='AssessmentsRunner.BenchmarksRunner.runScenario()'><b>runScenario</b><br>Test class: AssessmentsRunner.BenchmarksRunner<br>Test method: Runs Cucumber Scenarios<br>Parameters: "Creating Benchmarks and activating", "Verify the Benchmarks functionality"</td>
+<td><div><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 1(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/Benchmarks.feature:7)
+</pre></div><a href='#' onClick='toggleBox("stack-trace544031763", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace544031763'><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 1(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/Benchmarks.feature:7)
+</pre></div></td>
+<td>11</td>
+<td>AssessmentsRunner.BenchmarksRunner@5bf8fa12</td></tr>
+<tr>
+<td title='AssessmentsRunner.BenchmarksRunner.runScenario()'><b>runScenario</b><br>Test class: AssessmentsRunner.BenchmarksRunner<br>Test method: Runs Cucumber Scenarios<br>Parameters: "Activating Benchmark Through Test Administration", "Verify the Benchmarks functionality"</td>
+<td><div><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 1(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/Benchmarks.feature:33)
+</pre></div><a href='#' onClick='toggleBox("stack-trace701838542", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace701838542'><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 1(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/Benchmarks.feature:33)
+</pre></div></td>
+<td>12</td>
+<td>AssessmentsRunner.BenchmarksRunner@5bf8fa12</td></tr>
+<tr>
+<td title='AssessmentsRunner.QuizCreationRunner.runScenario()'><b>runScenario</b><br>Test class: AssessmentsRunner.QuizCreationRunner<br>Test method: Runs Cucumber Scenarios<br>Parameters: "Checking the Quiz Creation Functionality", "Validate the Quiz Creation for Teacher"</td>
+<td><div><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 2(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/QuizCreation.feature:7)
+</pre></div><a href='#' onClick='toggleBox("stack-trace1597029619", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1597029619'><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 2(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/QuizCreation.feature:7)
+</pre></div></td>
+<td>11</td>
+<td>AssessmentsRunner.QuizCreationRunner@29ca3d04</td></tr>
+<tr>
+<td title='AssessmentsRunner.AnnouncementsRunner.runScenario()'><b>runScenario</b><br>Test class: AssessmentsRunner.AnnouncementsRunner<br>Test method: Runs Cucumber Scenarios<br>Parameters: "Creating Announcements", "Verify the Announcements functionality"</td>
+<td><div><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 2(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/Announcements.feature:7)
+</pre></div><a href='#' onClick='toggleBox("stack-trace1209188932", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1209188932'><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 2(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/Announcements.feature:7)
+</pre></div></td>
+<td>12</td>
+<td>AssessmentsRunner.AnnouncementsRunner@b2c5e07</td></tr>
+<tr>
+<td title='AssessmentsRunner.QuizSubmissionRunner.runScenario()'><b>runScenario</b><br>Test class: AssessmentsRunner.QuizSubmissionRunner<br>Test method: Runs Cucumber Scenarios<br>Parameters: "Checking the Quizzes Submission for Student", "Validating the Quiz Performing at student side"</td>
+<td><div><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 3(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/QuizSubmission.feature:7)
+</pre></div><a href='#' onClick='toggleBox("stack-trace1116264374", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1116264374'><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 3(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/QuizSubmission.feature:7)
+</pre></div></td>
+<td>12</td>
+<td>AssessmentsRunner.QuizSubmissionRunner@5812f68b</td></tr>
+<tr>
+<td title='AssessmentsRunner.PerformingExamRunner.runScenario()'><b>runScenario</b><br>Test class: AssessmentsRunner.PerformingExamRunner<br>Test method: Runs Cucumber Scenarios<br>Parameters: "Submitting Exam", "Performing Exam at student side"</td>
+<td><div><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 3(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/PerformingExam.feature:7)
+</pre></div><a href='#' onClick='toggleBox("stack-trace1737064450", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1737064450'><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 3(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/PerformingExam.feature:7)
+</pre></div></td>
+<td>12</td>
+<td>AssessmentsRunner.PerformingExamRunner@4426bff1</td></tr>
+<tr>
+<td title='AssessmentsRunner.ScoreSubmissionRunner.runScenario()'><b>runScenario</b><br>Test class: AssessmentsRunner.ScoreSubmissionRunner<br>Test method: Runs Cucumber Scenarios<br>Parameters: "Validate the Score from Overall SpeedGrader", "Verify the Score Submission at Teacher side"</td>
+<td><div><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 2(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/ScoreSubmission.feature:7)
+</pre></div><a href='#' onClick='toggleBox("stack-trace1339824695", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1339824695'><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 2(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/ScoreSubmission.feature:7)
+</pre></div></td>
+<td>11</td>
+<td>AssessmentsRunner.ScoreSubmissionRunner@3c7c886c</td></tr>
+<tr>
+<td title='AssessmentsRunner.ScoreSubmissionRunner.runScenario()'><b>runScenario</b><br>Test class: AssessmentsRunner.ScoreSubmissionRunner<br>Test method: Runs Cucumber Scenarios<br>Parameters: "Validate the Score In Assessment SpeedGrader screen", "Verify the Score Submission at Teacher side"</td>
+<td><div><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 1(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/ScoreSubmission.feature:35)
+</pre></div><a href='#' onClick='toggleBox("stack-trace473441428", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace473441428'><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 1(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/ScoreSubmission.feature:35)
+</pre></div></td>
+<td>12</td>
+<td>AssessmentsRunner.ScoreSubmissionRunner@3c7c886c</td></tr>
+<tr>
+<td title='AssessmentsRunner.Teacher_ActivityprogressRunner.runScenario()'><b>runScenario</b><br>Test class: AssessmentsRunner.Teacher_ActivityprogressRunner<br>Test method: Runs Cucumber Scenarios<br>Parameters: "Validating the Activity progress screen from AC Home tab", "Verify the Activity progress from ToDo List at teacher"</td>
+<td><div><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 2(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/Teacher_Activityprogress.feature:7)
+</pre></div><a href='#' onClick='toggleBox("stack-trace1549830536", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1549830536'><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 2(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/Teacher_Activityprogress.feature:7)
+</pre></div></td>
+<td>11</td>
+<td>AssessmentsRunner.Teacher_ActivityprogressRunner@55493582</td></tr>
+<tr>
+<td title='AssessmentsRunner.LaunchValidationRunner.runScenario()'><b>runScenario</b><br>Test class: AssessmentsRunner.LaunchValidationRunner<br>Test method: Runs Cucumber Scenarios<br>Parameters: "Validating Quiz/Exams Through Home Tab", "Validating the Quiz/Exams at student side"</td>
+<td><div><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 3(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/LaunchValidation.feature:7)
+</pre></div><a href='#' onClick='toggleBox("stack-trace503163935", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace503163935'><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 3(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/LaunchValidation.feature:7)
+</pre></div></td>
+<td>11</td>
+<td>AssessmentsRunner.LaunchValidationRunner@1a20270e</td></tr>
+<tr>
+<td title='AssessmentsRunner.Reportcard_TeacherRunner.runScenario()'><b>runScenario</b><br>Test class: AssessmentsRunner.Reportcard_TeacherRunner<br>Test method: Runs Cucumber Scenarios<br>Parameters: "Checking the Student Reports by Grades", "Verify the Grades for Teacher"</td>
+<td><div><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 2(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/ReportCard_teacher.feature:7)
+</pre></div><a href='#' onClick='toggleBox("stack-trace1396472402", this, "Click to show all stack frames", "Click to hide stack frames")'>Click to show all stack frames</a>
+<div class='stack-trace' id='stack-trace1396472402'><pre>org.apache.poi.EmptyFileException: The supplied file &apos;D:\FPK12\FocalPoint-Automation\src\test\resources\ExcelFiles\AssessmentCenterDetails.xlsx&apos; was empty (zero bytes long)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:306)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:277)
+	at org.apache.poi.ss.usermodel.WorkbookFactory.create(WorkbookFactory.java:255)
+	at com.Utils.ExcelReader.getWorkBook(ExcelReader.java:134)
+	at com.Utils.ExcelReader.getSheetByName(ExcelReader.java:129)
+	at com.Utils.ExcelReader.getData(ExcelReader.java:88)
+	at AssessmentsStepdef.LoginStepdefinintions.user_enters_the_credentials_from_the_excel_sheet_at(LoginStepdefinintions.java:36)
+	at ✽.User enters the credentials from the excel sheet at 2(file:///D:/FPK12/FocalPoint-Automation/src/test/resources/AssessmentsFeatures/ReportCard_teacher.feature:7)
+</pre></div></td>
+<td>12</td>
+<td>AssessmentsRunner.Reportcard_TeacherRunner@6b88ca8c</td></tr>
+</table><p>
+</body>
+</html>

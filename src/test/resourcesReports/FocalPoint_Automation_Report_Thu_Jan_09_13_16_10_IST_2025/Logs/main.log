@@ -1,0 +1,12 @@
+2025-01-09 13:16:10,376 INFO  [rootLogger] Enviornment is : STAGE
+2025-01-09 13:16:10,376 INFO  [rootLogger] Enviornment is : STAGE
+2025-01-09 13:16:10,378 INFO  [rootLogger] Enviornment is : STAGE
+2025-01-09 13:16:10,406 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:16:10,407 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:16:10,408 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:16:12,471 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:16:12,472 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:16:12,473 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:16:12,554 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:16:12,596 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:16:12,610 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
