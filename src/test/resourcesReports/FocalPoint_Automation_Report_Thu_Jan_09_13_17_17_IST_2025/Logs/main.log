@@ -1,0 +1,18 @@
+2025-01-09 13:17:17,473 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:17:20,504 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:17:22,237 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:17:23,667 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:17:23,672 INFO  [rootLogger] Loading URL ... null
+2025-01-09 13:17:28,959 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:17:30,223 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:17:31,094 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:17:31,096 INFO  [rootLogger] Loading URL ... null
+2025-01-09 13:17:36,323 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:17:36,346 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:17:37,364 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:17:37,365 INFO  [rootLogger] Loading URL ... null
+2025-01-09 13:17:42,485 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:17:42,504 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:17:43,749 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:17:43,750 INFO  [rootLogger] Loading URL ... null
+2025-01-09 13:17:48,863 INFO  [rootLogger] -----------------End of Scenario-----------------

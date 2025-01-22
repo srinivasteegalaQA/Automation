@@ -1,0 +1,135 @@
+2025-01-09 13:18:13,927 INFO  [rootLogger] Enviornment is : STAGE
+2025-01-09 13:18:13,938 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:18:15,644 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:18:15,656 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:18:51,020 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:18:52,538 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:18:53,283 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:18:53,284 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:19:25,625 INFO  [rootLogger] Info: Email Id: automation39452@fpk12.com
+2025-01-09 13:19:36,550 INFO  [rootLogger] Info: Email Id: proctorautomation54236@fpk12.com
+2025-01-09 13:19:50,272 INFO  [rootLogger] Info: Email Id: examtakerautomation64882@fpk12.com
+2025-01-09 13:20:01,355 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:20:02,564 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:20:03,273 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:20:03,273 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:20:39,614 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:20:39,628 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:20:40,381 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:20:40,382 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:21:26,419 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:21:26,432 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:21:27,116 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:21:27,116 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:22:14,246 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:22:15,779 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:22:16,530 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:22:16,531 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:23:14,348 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:23:15,824 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:23:16,573 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:23:16,573 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:24:18,916 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:24:20,392 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:24:21,147 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:24:21,147 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:25:15,096 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:25:16,348 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:25:17,045 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:25:17,045 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:26:17,675 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:26:19,231 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:26:19,897 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:26:19,897 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:27:13,252 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:27:14,438 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:27:15,166 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:27:15,168 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:27:26,313 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:27:26,324 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:27:26,994 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:27:26,994 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:27:38,499 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:27:39,990 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:27:40,694 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:27:40,694 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:27:51,713 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:27:51,721 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:27:52,495 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:27:52,496 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:28:03,726 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:28:05,274 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:28:05,973 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:28:05,973 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:28:17,133 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:28:18,482 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:28:19,239 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:28:19,240 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:28:30,521 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:28:31,874 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:28:32,614 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:28:32,615 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:28:44,106 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:28:45,418 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:28:46,125 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:28:46,125 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:28:57,659 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:28:59,001 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:28:59,734 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:28:59,734 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:29:10,796 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:29:10,802 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:29:11,607 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:29:11,608 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:29:22,973 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:29:24,458 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:29:25,196 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:29:25,197 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:29:36,230 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:29:37,547 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:29:38,314 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:29:38,315 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:29:48,969 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:29:50,319 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:29:51,093 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:29:51,094 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:30:02,404 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:30:03,805 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:30:04,569 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:30:04,570 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:31:02,722 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:31:02,731 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:31:03,449 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:31:03,450 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:31:28,169 INFO  [rootLogger] Info: Email Id: DistrictUserautomation6196@fpk12.com
+2025-01-09 13:31:57,091 INFO  [rootLogger] Info: Email Id: Teacherautomation99042@fpk12.com
+2025-01-09 13:32:36,885 INFO  [rootLogger] Info: Email Id: Studentautomation52371@fpk12.com
+2025-01-09 13:32:57,585 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:32:58,969 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:32:59,716 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:32:59,716 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:33:55,503 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:33:56,762 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:33:57,465 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:33:57,465 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:34:29,363 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:34:30,595 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:34:31,350 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:34:31,350 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:35:16,682 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:35:17,903 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:35:18,623 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:35:18,623 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:36:20,557 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:36:21,828 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:36:22,591 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:36:22,591 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:37:00,820 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:37:02,071 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:37:02,852 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:37:02,852 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:37:50,443 INFO  [rootLogger] -----------------End of Scenario-----------------
+2025-01-09 13:37:51,491 INFO  [rootLogger] Browser value is: CHROME
+2025-01-09 13:37:54,616 INFO  [rootLogger] -----------------Start of Scenario-----------------
+2025-01-09 13:37:54,616 INFO  [rootLogger] Loading URL ... https://stage.backpack.education/
+2025-01-09 13:38:37,650 INFO  [rootLogger] -----------------End of Scenario-----------------
