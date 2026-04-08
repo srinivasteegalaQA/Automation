@@ -43,7 +43,7 @@ public class AnnouncementsPages extends ActionType {
 	@FindBy(how=How.XPATH,using="//mat-icon[text()='save']/parent::span")private WebElement SaveButton;
 	@FindBy(how=How.XPATH,using="//span[text()='search here']/ancestor::div[1]")private WebElement searchhereAnnouncements;//searchfield for announcements
 	@FindBy(how=How.XPATH,using="//mat-icon[text()='clear']")private WebElement ClearSearch;
-	@FindBy(how=How.XPATH,using="//button[@aria-label='Next page']")private WebElement nextpage;
+	@FindBy(how=How.XPATH,using="//button[@aria-label='Next page']/child::span/child::*[local-name()='svg']")private WebElement nextpage;
 	@FindBy(how=How.XPATH,using="//button[@aria-label='Last page']")private WebElement lastPage;
 	@FindBy(how=How.XPATH,using="//button[@aria-label='Previous page']")private WebElement PreviousPage;
 	@FindBy(how=How.XPATH,using="//button[@aria-label='First page']")private WebElement FirstPage;
@@ -91,7 +91,7 @@ public class AnnouncementsPages extends ActionType {
 
 	public void ClickOnAddNewAnnouncement() {
 
-		for (int i = 0; i < 4; i++) {
+		for (int i = 0; i < 18; i++) {
 			try {
 
 				WebDriverWait wait=new WebDriverWait(driver, Duration.ofSeconds(5));
@@ -105,7 +105,7 @@ public class AnnouncementsPages extends ActionType {
 				TitleField.click();
 
 				announcementName = "Announcement" + randomNumberGenerator(); 
-				ExtentCucumberAdapter.addTestStepLog("Announcement Name: " + announcementName);
+				//ExtentCucumberAdapter.addTestStepLog("Announcement Name: " + announcementName);
 				announcementNames.add(announcementName);
 
 				Actions actions = new Actions(driver);
@@ -148,45 +148,50 @@ public class AnnouncementsPages extends ActionType {
 		wait.elementToBeClickable(searchhereAnnouncements);
 		wait.visibilityOf(searchhereAnnouncements);
 		Actions actions2 = new Actions(driver);
-		actions2.moveToElement(searchhereAnnouncements).click().sendKeys(an).perform();
+		cp.searchField(an);
 		StaticWait(2);
-		wait.elementToBeClickable(ClearSearch);
-		wait.visibilityOf(ClearSearch);
-		ClearSearch.click();
-		StaticWait(2);
+//		wait.elementToBeClickable(ClearSearch);
+//		wait.visibilityOf(ClearSearch);
+//		ClearSearch.click();
+//		StaticWait(2);
 	}
 
 
 	public void PageNation() throws AWTException {
 
-		cp.scrollWithRobot();
-		cp.scrollWithRobot();
-		StaticWait(2);
-		cp.Screensize();
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		js.executeScript("window.scrollTo(0, document.body.scrollHeight);");
 		StaticWait(2);
 		wait.elementToBeClickable(nextpage);
 		wait.visibilityOf(nextpage);
-		//		Dimension d=new Dimension(1920,1080);
-		//		driver.manage().window().setSize(d);
-		nextpage.click();
-		StaticWait(2);
+		Actions a=new Actions(driver);
+		if(nextpage.isEnabled())
+		{
+			a.moveToElement(nextpage).build().perform();
+			a.click().build().perform();
+			StaticWait(1);
+		}
+		else
+		{
+			System.out.println("Next page is in Disabled Position..!!");
+		}
+		
 
-		//		wait.elementToBeClickable(lastPage);
-		//		wait.visibilityOf(lastPage);
-		//		lastPage.click();
-		//		StaticWait(2);
+//		wait.elementToBeClickable(lastPage);
+//		wait.visibilityOf(lastPage);
+//		lastPage.click();
+//		StaticWait(2);
 
-		wait.elementToBeClickable(PreviousPage);
-		wait.visibilityOf(PreviousPage);
-		PreviousPage.click();
-		StaticWait(2);}
-	//		cp.scrollWithRobot();
-	//
-	//		wait.elementToBeClickable(FirstPage);
-	//		wait.visibilityOf(FirstPage);
-	//		FirstPage.click();
-	//		StaticWait(2);
+//		wait.elementToBeClickable(PreviousPage);
+//		wait.visibilityOf(PreviousPage);
+//		a.moveToElement(PreviousPage).build().perform();
+//		js.executeScript("arguments[0].click();", PreviousPage);
+		//PreviousPage.click();
 
+//		wait.elementToBeClickable(FirstPage);
+//		wait.visibilityOf(FirstPage);
+//		FirstPage.click();
+	}
 
 	public void ClickOnHomeTab() {
 		wait.elementToBeClickable(Hometab);

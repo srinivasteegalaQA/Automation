@@ -2,6 +2,7 @@ package com.Assessments.pages;
 
 import java.time.Duration;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Random;
 
 import org.openqa.selenium.By;
@@ -11,6 +12,7 @@ import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.interactions.MoveTargetOutOfBoundsException;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.How;
 import org.openqa.selenium.support.PageFactory;
@@ -59,6 +61,7 @@ public class QuizCreationPages extends ActionType{
 	@FindBy(how = How.XPATH,using = "//span[text()='Progress']")private WebElement progressbtn;
 	@FindBy(how = How.XPATH,using = "//b[contains(text(),'Due Date')]/parent::div/following-sibling::div/child::mat-slide-toggle/child::label")private WebElement Activatetoggle;
 	@FindBy(how = How.XPATH,using = "//mat-icon[text()='close']")private WebElement closeicon;
+	@FindBy(how = How.XPATH,using = "//*[local-name()='svg' and @selection='true']")private WebElement alertBadge;
 
 	public WebElement getCommunityNameElement(String ClassroomName) {
 		String xpath = "//span[(text()='"+ClassroomName+"')]/parent::div/parent::mat-card-content/preceding-sibling::mat-card-header/child::div/mat-card-title/child::span";
@@ -170,7 +173,83 @@ public class QuizCreationPages extends ActionType{
 			}
 		}
 	}
+	public void addBadge() {
+		try {
+			Actions actions = new Actions(driver);
+			JavascriptExecutor js = (JavascriptExecutor) driver;
+			List<WebElement> badgeSelection = driver.findElements(By.xpath("//*[local-name()='svg' and @class='ng-scope']"));
+			if (badgeSelection.isEmpty()) {
+				throw new NoSuchElementException("No badges found for selection.");
+			}
 
+			Random r = new Random();
+			int randomBadgeIndex = r.nextInt(Math.min(badgeSelection.size(), 75));
+			WebElement selectedBadge = badgeSelection.get(randomBadgeIndex);
+
+			List<WebElement> pathElements = selectedBadge.findElements(By.xpath(".//*[name()='path']"));
+			if (!pathElements.isEmpty()) {
+				int randomPathIndex = r.nextInt(pathElements.size());
+				WebElement targetElement = pathElements.get(randomPathIndex);
+				js.executeScript("arguments[0].scrollIntoView(true);", targetElement);
+				actions.moveToElement(targetElement).build().perform();
+				boolean badgeAdded = false;
+				int retryCount = 0;
+				while (!badgeAdded && retryCount < 3) {
+					try {
+						actions.click(targetElement).build().perform();
+						StaticWait(1);
+						WebElement closetab=driver.findElement(By.xpath("//a[@class='close-tab']"));
+						closetab.click();
+						WebElement alertBadge = driver.findElement(By.xpath("//*[local-name()='svg' and @selection='true']"));
+						if (alertBadge.isDisplayed()) {
+							System.out.println("Badge successfully added..!!!");
+							badgeAdded = true;
+						} else {
+							System.out.println("Badge not displayed as added, retrying...");
+						}
+					} catch (MoveTargetOutOfBoundsException e) {
+						System.out.println("Target element out of bounds. Retrying...");
+					} catch (Exception e) {
+						System.out.println("Unexpected error: " + e.getMessage());
+					}
+					retryCount++;
+				}
+				if (!badgeAdded) {
+					throw new RuntimeException("Failed to add badge after " + retryCount + " retries.");
+				}
+
+				int maxRetry = 10;
+				boolean success = false;
+				for (int retry = 0; retry < maxRetry && !success; retry++) {
+					try {
+						StaticWait(2);
+						WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
+						WebElement importBadgeBtn = driver.findElement(By.xpath("//div[@class='cling']/child::svg-editor-export/child::button"));
+						wait.until(ExpectedConditions.elementToBeClickable(importBadgeBtn));
+						js.executeScript("arguments[0].scrollIntoView(true);", importBadgeBtn);
+						js.executeScript("arguments[0].click();", importBadgeBtn);
+						StaticWait(1);
+						driver.switchTo().defaultContent();
+						success = true;
+						break;
+					} catch (TimeoutException e) {
+						System.err.println("Retry due to TimeoutException.");
+						e.printStackTrace();
+					} catch (Exception e) {
+						System.err.println("Retry due to an exception: " + e.getMessage());
+						e.printStackTrace();
+					}
+				}
+				if (!success) {
+					throw new RuntimeException("Failed to click the import badge button after " + maxRetry + " retries.");
+				}
+			}
+
+		} catch (Exception e) {
+			System.err.println("Error in addBadge: " + e.getMessage());
+			e.printStackTrace();
+		}
+	}
 
 	public void QuizzesCreation(String TestName) {
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -218,12 +297,14 @@ public class QuizCreationPages extends ActionType{
 					Instructionbox.sendKeys(generateRandomString());
 					StaticWait(1);
 					cp.getRandomDate(Datepickericon);
-					ShowAnswers.click();
+					js.executeScript("arguments[0].click();", ShowAnswers);
+					//ShowAnswers.click();
 					if (ShowTestResult.isEnabled()) {
 						ShowTestResult.click();
 					}
 					wait.until(ExpectedConditions.elementToBeClickable(ShowtestSummary));
-					OverrideInstructionstoggle.click();
+					js.executeScript("arguments[0].click();", OverrideInstructionstoggle);
+//					OverrideInstructionstoggle.click();
 					StaticWait(1);
 					js.executeScript("arguments[0].click();", Badgetab);
 					StaticWait(1);
@@ -231,35 +312,11 @@ public class QuizCreationPages extends ActionType{
 					StaticWait(1);
 					driver.switchTo().frame(0);
 					StaticWait(1);
-					List<WebElement> badgeSelection = driver.findElements(By.xpath("//*[local-name()='svg' and @class='ng-scope']"));
-					Random r = new Random();
-					int randomBadge = r.nextInt(Math.min(badgeSelection.size(), 100));
-					List<WebElement> pathElements = badgeSelection.get(randomBadge).findElements(By.xpath(".//*[name()='path']"));
-					if (!pathElements.isEmpty()) {
-					    int randomPathIndex = r.nextInt(pathElements.size());
-					    WebElement targetElement=pathElements.get(randomPathIndex);
-					    ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView(true);", targetElement);
-					    actions.moveToElement(targetElement).click().build().perform();
-					} else {
-					    System.out.println("No <path> elements found for the selected <svg>.");
-					}
-					for (int badgeRetry = 0; badgeRetry < 1; badgeRetry++) {
-						try {
-							WebElement importBadgeBtn = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[text()='Import Badge']")));
-							js.executeScript("arguments[0].scrollIntoView(true);", importBadgeBtn);
-							js.executeScript("arguments[0].click();", importBadgeBtn);
-							break;
-						} catch (TimeoutException e) {
-							StaticWait(1);
-						}
-					}
-
-					driver.switchTo().defaultContent();
+					addBadge();
 					StaticWait(1);
 					cp.Save();
 					ExtentCucumberAdapter.addTestStepLog("Quiz created successfully!");
 					System.out.println("Quiz created successfully!");
-
 					StaticWait(1);
 					js.executeScript("arguments[0].click();", publishToggle(QuizName));
 					wait.until(ExpectedConditions.elementToBeClickable(QuizEllipses(QuizName)));

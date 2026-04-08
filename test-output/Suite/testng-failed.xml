@@ -33,7 +33,6 @@
   <test name="Test3">
     <parameter name="browser" value="chrome"/>
     <classes>
-      <class name="PortfolioCenterRunner.SISprovisioningRunner"/>
       <class name="PortfolioCenterRunner.PortfolioCenterCourseRunner"/>
       <class name="PortfolioCenterRunner.AssignmentsSubmissionRunner"/>
       <class name="PortfolioCenterRunner.ScoreSubmissionRunner"/>
@@ -43,6 +42,7 @@
       <class name="PortfolioCenterRunner.DeletePortfolioCourseRunner"/>
     </classes>
   </test> <!-- Test3 -->
+<<<<<<< HEAD
   <test parallel="none" name="Test2(failed)">
     <parameter name="browser" value="chrome"/>
     <classes>
@@ -266,4 +266,68 @@
       </class> <!-- AssessmentsRunner.Reportcard_TeacherRunner -->
     </classes>
   </test> <!-- Test2(failed) -->
+=======
+  <test parallel="tests" name="Test3(failed)">
+    <parameter name="browser" value="chrome"/>
+    <classes>
+      <class name="PortfolioCenterRunner.AssignmentsSubmissionRunner">
+        <methods>
+          <include name="afterClass"/>
+          <include name="tearDownClass"/>
+          <include name="beforeClass"/>
+          <include name="setUpClass"/>
+        </methods>
+      </class> <!-- PortfolioCenterRunner.AssignmentsSubmissionRunner -->
+      <class name="PortfolioCenterRunner.MultiScoringAssignmentSubmissionRunner">
+        <methods>
+          <include name="afterClass"/>
+          <include name="tearDownClass"/>
+          <include name="beforeClass"/>
+          <include name="setUpClass"/>
+        </methods>
+      </class> <!-- PortfolioCenterRunner.MultiScoringAssignmentSubmissionRunner -->
+      <class name="PortfolioCenterRunner.ScoreSubmissionRunner">
+        <methods>
+          <include name="afterClass"/>
+          <include name="tearDownClass"/>
+          <include name="beforeClass"/>
+          <include name="setUpClass"/>
+        </methods>
+      </class> <!-- PortfolioCenterRunner.ScoreSubmissionRunner -->
+      <class name="PortfolioCenterRunner.DeletePortfolioCourseRunner">
+        <methods>
+          <include name="afterClass"/>
+          <include name="tearDownClass"/>
+          <include name="beforeClass"/>
+          <include name="setUpClass"/>
+        </methods>
+      </class> <!-- PortfolioCenterRunner.DeletePortfolioCourseRunner -->
+      <class name="PortfolioCenterRunner.MultiScoringSubmissionRuner">
+        <methods>
+          <include name="beforeClass"/>
+          <include name="tearDownClass"/>
+          <include name="afterClass"/>
+          <include name="setUpClass"/>
+        </methods>
+      </class> <!-- PortfolioCenterRunner.MultiScoringSubmissionRuner -->
+      <class name="PortfolioCenterRunner.MultiScoringPortfolioCourseRuner">
+        <methods>
+          <include name="beforeClass"/>
+          <include name="runScenario" invocation-numbers="0"/>
+          <include name="tearDownClass"/>
+          <include name="afterClass"/>
+          <include name="setUpClass"/>
+        </methods>
+      </class> <!-- PortfolioCenterRunner.MultiScoringPortfolioCourseRuner -->
+      <class name="PortfolioCenterRunner.PortfolioCenterCourseRunner">
+        <methods>
+          <include name="beforeClass"/>
+          <include name="tearDownClass"/>
+          <include name="afterClass"/>
+          <include name="setUpClass"/>
+        </methods>
+      </class> <!-- PortfolioCenterRunner.PortfolioCenterCourseRunner -->
+    </classes>
+  </test> <!-- Test3(failed) -->
+>>>>>>> branch 'FPK12AutomationBranch' of https://focalpointk12.visualstudio.com/FPK12%202.0/_git/FPK12-AUTOMATION-TEST-2.0
 </suite> <!-- Failed suite [Suite] -->

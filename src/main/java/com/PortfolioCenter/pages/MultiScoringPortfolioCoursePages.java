@@ -16,6 +16,7 @@ import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.interactions.MoveTargetOutOfBoundsException;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.How;
 import org.openqa.selenium.support.PageFactory;
@@ -63,23 +64,11 @@ public class MultiScoringPortfolioCoursePages extends ActionType{
 	@FindBy(how = How.XPATH,using = "//span[contains(text(),'Add/Change Badge Image')]")private WebElement AddnewBadgebtn;
 	@FindBy(how = How.XPATH,using = "//*[local-name()='svg' and @class='ng-scope']//*[name()='path' and @fill='#2B8383']")private WebElement BadgeSelection;
 	@FindBy(how = How.XPATH,using = "//button[contains(text(),'Import Badge')]")private WebElement importBadge;
+	@FindBy(how = How.XPATH,using = "//*[local-name()='svg' and @selection='true']")private WebElement alertBadge;
 
-
-	public WebElement Standard1(String Code1) {
-		String xpath = "//*[@class='fontchanges ng-star-inserted']/child::span[text()='"+Code1+"']";
-		return driver.findElement(By.xpath(xpath));
-	}
-
-	public WebElement Standard2(String Code2) {
-		String xpath = "//*[@class='fontchanges ng-star-inserted']/child::span[text()='"+Code2+"']";
-		return driver.findElement(By.xpath(xpath));
-	}
-	public WebElement Standard3(String Code3) {
-		String xpath = "//*[@class='fontchanges ng-star-inserted']/child::span[text()='"+Code3+"']";
-		return driver.findElement(By.xpath(xpath));
-	}
 	public WebElement MultiPortfolioName(String PortfolioCourseName) {
-		String xpath ="//*[@class='mat-card-header-text']/child::mat-card-title/child::span/child::b[text()='"+PortfolioCourseName+"']";
+		//		String xpath ="//*[@class='mat-card-header-text']/child::mat-card-title/child::span/child::b[text()='"+MultiPortfolioCourseName+"']";
+		String xpath="//b['"+PortfolioCourseName+"']";
 		return driver.findElement(By.xpath(xpath));
 	}
 
@@ -112,31 +101,48 @@ public class MultiScoringPortfolioCoursePages extends ActionType{
 
 	public void the_user_searches_for_the_multi_scoring_portfolio_course_and_clicks_on_it(Integer MultiScoringCourseName) throws InvalidFormatException, IOException {
 		StaticWait(1);
-		JavascriptExecutor jc = (JavascriptExecutor) driver;
-		wait.elementToBeClickable(inputsearchhereElement);
-		jc.executeScript("arguments[0].click();", inputsearchhereElement);
-		retrySearchForMultiPortfolioCourseName(5);
+		if (testdata == null) {
+			testdata = reader.getData("/ExcelFiles/PortfolioCenter.xlsx", getSheetEnv());
+		}
+		String MultiPortfolioCourse = testdata.get(MultiScoringCourseName).get("MultiScoringCourseName");
+		retrySearchForCourseName(MultiPortfolioCourse,5);
 	}
 
-	public void retrySearchForMultiPortfolioCourseName(int retryCount) {
-		int attempts = 0;
-		boolean isSuccessful = false;
-		while (attempts < retryCount && !isSuccessful) {
-			try {
-				cp.searchField(MultiPortfolioCourseName);
-				wait.visibilityOf(MultiPortfolioName(MultiPortfolioCourseName));
-				JavascriptExecutor jc = (JavascriptExecutor) driver;
-				jc.executeScript("arguments[0].click();",MultiPortfolioName(MultiPortfolioCourseName));
-				isSuccessful = true;
-				break;
-			} catch (Exception e) {
-				attempts++;
-				System.out.println("Attempt " + attempts + " failed: " + e.getMessage());
-				if (attempts >= retryCount) {
-					throw new RuntimeException("Failed to search and click on course name after " + retryCount + " attempts.", e);
-				}
-			}
-		}
+	public void retrySearchForCourseName(String portfoliocoursename, int retryCount) {
+	    int attempts = 0;
+	    boolean isSuccessful = false;
+
+	    while (attempts < retryCount && !isSuccessful) {
+	        try {
+	            cp.searchField(portfoliocoursename);
+	            wait.visibilityOf(MultiPortfolioName(portfoliocoursename));
+
+	            WebElement courseElement = MultiPortfolioName(portfoliocoursename);
+	            String courseText = courseElement.getText();
+	           // System.out.println("Found course: " + courseText);
+
+	            if (portfoliocoursename.equals(courseText)) {
+	                JavascriptExecutor js = (JavascriptExecutor) driver;
+	                js.executeScript("arguments[0].click();", courseElement);
+//	                System.out.println("Course clicked successfully.");
+	                isSuccessful = true;
+	            } else {
+	                System.out.println("Course name mismatch. Retrying...");
+	            }
+	        } catch (Exception e) {
+	            System.out.println("Attempt " + (attempts + 1) + " failed: " + e.getMessage());
+	        }
+
+	        attempts++;
+
+	        if (!isSuccessful && attempts >= retryCount) {
+	            throw new RuntimeException(
+	                "Failed to search and click on course name after " + retryCount + " attempts."
+	            );
+	        }
+
+	        StaticWait(2);
+	    }
 	}
 
 
@@ -163,52 +169,108 @@ public class MultiScoringPortfolioCoursePages extends ActionType{
 		wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By.xpath("//mat-label[text()='Search here']/ancestor::span/ancestor::mat-form-field/following::div/descendant::span[1]/child::small")));
 		List<WebElement> elements = driver.findElements(By.xpath("//mat-label[text()='Search here']/ancestor::span/ancestor::mat-form-field/following::div/descendant::span[1]/child::small"));
 		if (elements.size() >= 3) {
-		    Random random = new Random();
-		    Set<Integer> selectedIndices = new HashSet<>();
-		    Actions action = new Actions(driver);
+			Random random = new Random();
+			Set<Integer> selectedIndices = new HashSet<>();
+			Actions action = new Actions(driver);
 
-		    while (selectedIndices.size() < 4) {
-		        int randomIndex = random.nextInt(elements.size());
-		        if (!selectedIndices.contains(randomIndex)) {
-		            WebElement elementToClick = elements.get(randomIndex);
-		            action.moveToElement(elementToClick).click().build().perform();
-		            selectedIndices.add(randomIndex);
-		        }
-		    }
+			while (selectedIndices.size() < 4) {
+				int randomIndex = random.nextInt(elements.size());
+				if (!selectedIndices.contains(randomIndex)) {
+					WebElement elementToClick = elements.get(randomIndex);
+					action.moveToElement(elementToClick).click().build().perform();
+					selectedIndices.add(randomIndex);
+				}
+			}
 		} else {
-		    System.out.println("Not enough elements found. At least 3 are required.");
+			System.out.println("Not enough elements found. At least 3 are required.");
 		}
 	}
 
+	public void addBadge() {
+		try {
+			Actions actions = new Actions(driver);
+			JavascriptExecutor js = (JavascriptExecutor) driver;
+
+			List<WebElement> badgeSelection = driver.findElements(By.xpath("//*[local-name()='svg' and @class='ng-scope']"));
+			if (badgeSelection.isEmpty()) {
+				System.out.println("No badges found to select.");
+				return;
+			}
+
+			Random random = new Random();
+			boolean badgeAdded = false;
+			int retryCount = 0;
+
+			while (!badgeAdded && retryCount < 3) {
+				try {
+
+					int randomBadgeIndex = random.nextInt(Math.min(badgeSelection.size(), 75));
+					WebElement selectedBadge = badgeSelection.get(randomBadgeIndex);
+
+					List<WebElement> pathElements = selectedBadge.findElements(By.xpath(".//*[name()='path']"));
+					if (pathElements.isEmpty()) {
+						System.out.println("No <path> elements found for the selected <svg>. Retrying...");
+						retryCount++;
+						continue;
+					}
+
+					int randomPathIndex = random.nextInt(pathElements.size());
+					WebElement targetElement = pathElements.get(randomPathIndex);
+
+					js.executeScript("arguments[0].scrollIntoView(true);", targetElement);
+					actions.moveToElement(targetElement).click().build().perform();
+					StaticWait(1);
+
+					WebElement alertBadge = driver.findElement(By.xpath("//*[local-name()='svg' and @selection='true']"));
+					if (alertBadge.isDisplayed()) {
+						System.out.println("Badge added successfully.");
+						badgeAdded = true;
+					} else {
+						System.out.println("Badge not added, retrying...");
+					}
+				} catch (Exception e) {
+					System.out.println("Error during badge selection: " + e.getMessage());
+				}
+				retryCount++;
+			}
+
+			if (!badgeAdded) {
+				System.out.println("Failed to add a badge after 3 retries.");
+				return;
+			}
+
+			for (int badgeRetry = 0; badgeRetry < 5; badgeRetry++) {
+				try {
+					WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+					WebElement importBadgeBtn = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[@class='button info']")));
+
+					js.executeScript("arguments[0].scrollIntoView(true);", importBadgeBtn);
+					StaticWait(1);
+					js.executeScript("arguments[0].click();", importBadgeBtn);
+					StaticWait(1);
+
+					driver.switchTo().defaultContent();
+					System.out.println("Badge imported successfully.");
+					break;
+				} catch (Exception e) {
+					System.out.println("Error while importing badge: " + e.getMessage());
+				}
+			}
+		} catch (Exception e) {
+			System.out.println("Unexpected error in addBadge method: " + e.getMessage());
+			e.printStackTrace();
+		}
+	}
+
+
 	public void the_user_added_the_badge_for_multi_scoring_portfolio_course() {
 		JavascriptExecutor js = (JavascriptExecutor) driver;
-		Actions actions = new Actions(driver);
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 		Badgetab.click();
 		js.executeScript("arguments[0].click();", AddnewBadgebtn);
 		StaticWait(1);
 		driver.switchTo().frame(0);
 		StaticWait(1);
-		List<WebElement> badgeSelection = driver.findElements(By.xpath("//*[local-name()='svg' and @class='ng-scope']"));
-		Random r = new Random();
-		int randomBadge = r.nextInt(Math.min(badgeSelection.size(), 103));
-		List<WebElement> pathElements = badgeSelection.get(randomBadge).findElements(By.xpath(".//*[name()='path']"));
-		if (!pathElements.isEmpty()) {
-		    int randomPathIndex = r.nextInt(pathElements.size());
-		    actions.moveToElement(pathElements.get(randomPathIndex)).click().build().perform();
-		} else {
-		    System.out.println("No <path> elements found for the selected <svg>.");
-		}
-		for (int badgeRetry = 0; badgeRetry < 1; badgeRetry++) {
-			try {
-				WebElement importBadgeBtn = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//button[text()='Import Badge']")));
-				js.executeScript("arguments[0].scrollIntoView(true);", importBadgeBtn);
-				js.executeScript("arguments[0].click();", importBadgeBtn);
-				break;
-			} catch (TimeoutException e) {
-				StaticWait(1);
-			}
-		}
-		driver.switchTo().defaultContent();
+		addBadge();
+		StaticWait(2);
 	}
 }

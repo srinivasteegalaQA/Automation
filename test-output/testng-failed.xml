@@ -5,6 +5,7 @@
   <test name="Test1">
     <parameter name="browser" value="chrome"/>
     <classes>
+<<<<<<< HEAD
       <class name="ExamCenterRunners.Location_Runner"/>
       <class name="ExamCenterRunners.Users_Creation_Runner"/>
       <class name="ExamCenterRunners.Exam_Schedule_runner"/>
@@ -13,7 +14,11 @@
       <class name="ExamCenterRunners.Enrolled_ExamTaker_in_a_TimeSlotRunner"/>
       <class name="ExamCenterRunners.Score_SubmissionRunner"/>
       <class name="ExamCenterRunners.EnrolleRunner"/>
+=======
+      <class name="AssessmentsRunner.SISprovisioningAssessmentCenterRunner"/>
+>>>>>>> branch 'FPK12AutomationBranch' of https://focalpointk12.visualstudio.com/FPK12%202.0/_git/FPK12-AUTOMATION-TEST-2.0
     </classes>
+<<<<<<< HEAD
   </test> <!-- Test1 -->
   <test name="Test2">
     <parameter name="browser" value="chrome"/>
@@ -267,3 +272,20 @@
     </classes>
   </test> <!-- Test2(failed) -->
 </suite> <!-- Failed suite [Suite] -->
+=======
+  </test> <!-- Default test -->
+  <test parallel="none" name="Default test(failed)">
+    <classes>
+      <class name="AssessmentsRunner.SISprovisioningAssessmentCenterRunner">
+        <methods>
+          <include name="beforeClass"/>
+          <include name="runScenario" invocation-numbers="0"/>
+          <include name="tearDownClass"/>
+          <include name="afterClass"/>
+          <include name="setUpClass"/>
+        </methods>
+      </class> <!-- AssessmentsRunner.SISprovisioningAssessmentCenterRunner -->
+    </classes>
+  </test> <!-- Default test(failed) -->
+</suite> <!-- Failed suite [Default suite] -->
+>>>>>>> branch 'FPK12AutomationBranch' of https://focalpointk12.visualstudio.com/FPK12%202.0/_git/FPK12-AUTOMATION-TEST-2.0

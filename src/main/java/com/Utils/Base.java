@@ -31,7 +31,6 @@ public class Base {
 		return tlDriver.get();
 	}
 	
-	
 
 	public WebDriver driver;
 

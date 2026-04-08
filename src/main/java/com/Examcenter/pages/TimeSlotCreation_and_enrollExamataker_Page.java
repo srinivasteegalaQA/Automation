@@ -194,7 +194,7 @@ public class TimeSlotCreation_and_enrollExamataker_Page extends ActionType
 		js.executeScript("arguments[0].click();", Enrolleetab);
 		StaticWait(2);
 	}
-	
+
 	public void retryclickTimeslotLookup(int retryCount, WebElement TimeSlotLookup) {
 		int attempts = 0;
 		boolean isSuccessful = false;
@@ -219,11 +219,20 @@ public class TimeSlotCreation_and_enrollExamataker_Page extends ActionType
 		if (CommonPages.currentHour < 12) {
 			String timeslotvalue = CommonPages.currentHour + ":" + CommonPages.formattedMin + "AM";
 			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(15));
-			WebElement TimeSlotLookup = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@class='time_slot_performance']/child::div[1]/child::mat-form-field")));
+			WebElement TimeSlotLookup = wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//div[@class='time_slot_performance']/child::div[1]/descendant::mat-select/descendant::div[3]")));
 			//System.out.println(timeslotvalue);
 			retryclickTimeslotLookup(5,TimeSlotLookup);
 			WebElement e = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(timeslotselection(timeslotvalue))));
-			e.click();
+			JavascriptExecutor js=(JavascriptExecutor) driver;
+			if(e.isDisplayed())
+			{
+				js.executeScript("arguments[0].click();", e);
+			}
+			else {
+				retryclickTimeslotLookup(5,TimeSlotLookup);
+				StaticWait(1);
+				js.executeScript("arguments[0].click();", e);
+			}
 		} else if (CommonPages.currentHour > 12) {
 			int currentHour = CommonPages.currentHour - 12;
 			//System.out.println(currentHour);
@@ -233,7 +242,16 @@ public class TimeSlotCreation_and_enrollExamataker_Page extends ActionType
 			//System.out.println(timeslotvalue);
 			retryclickTimeslotLookup(5,TimeSlotLookup);
 			WebElement e = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(timeslotselection(timeslotvalue))));
-			e.click();
+			JavascriptExecutor js=(JavascriptExecutor) driver;
+			if(e.isDisplayed())
+			{
+				js.executeScript("arguments[0].click();", e);
+			}
+			else {
+				retryclickTimeslotLookup(5,TimeSlotLookup);
+				StaticWait(1);
+				js.executeScript("arguments[0].click();", e);
+			}
 		}
 		else if (CommonPages.currentHour == 12) {
 			int currentHour = CommonPages.currentHour;
@@ -244,7 +262,16 @@ public class TimeSlotCreation_and_enrollExamataker_Page extends ActionType
 			//System.out.println(timeslotvalue);
 			retryclickTimeslotLookup(5,TimeSlotLookup);
 			WebElement e = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(timeslotselection(timeslotvalue))));
-			e.click();
+			JavascriptExecutor js=(JavascriptExecutor) driver;
+			if(e.isDisplayed())
+			{
+				js.executeScript("arguments[0].click();", e);
+			}
+			else {
+				retryclickTimeslotLookup(5,TimeSlotLookup);
+				StaticWait(1);
+				js.executeScript("arguments[0].click();", e);
+			}
 		}
 	}
 

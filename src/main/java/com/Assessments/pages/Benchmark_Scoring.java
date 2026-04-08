@@ -149,7 +149,8 @@ public class Benchmark_Scoring extends ActionType{
 		System.out.println("Band Status: " + statusText);
 
 		//wait.elementToBeClickable(closebtn);
-		//closebtn.click();
+//		closebtn.click
+//		]';'();
 
 	}
 
